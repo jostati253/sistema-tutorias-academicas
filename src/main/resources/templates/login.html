@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Sistema de Tutorías</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <div class="logo">ST</div>
+
+    <h1>Sistema de Tutorías</h1>
+    <p class="subtitle">Acceso seguro al sistema de gestión académica</p>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/login}" method="post" id="loginForm" autocomplete="off">
+
+        <div class="form-group-login">
+            <label for="usuario">Usuario</label>
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Ingrese su usuario"
+                required
+                autofocus
+                autocomplete="username">
+        </div>
+
+        <div class="form-group-login">
+            <label for="clave">Contraseña</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="clave"
+                    name="clave"
+                    placeholder="Ingrese su contraseña"
+                    required
+                    autocomplete="current-password">
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                    aria-label="Mostrar contraseña">
+                    👁
+                </button>
+            </div>
+
+            <div class="caps-warning" id="capsWarning">
+                Mayúsculas activadas
+            </div>
+        </div>
+
+        <button type="submit" class="login-button" id="loginButton">
+            Iniciar Sesión
+        </button>
+
+    </form>
+
+    <div class="login-extra">
+        <span>Proyecto LP2 - Cibertec</span>
+        <strong>Joshua Samuel León Chinchayán</strong>
+    </div>
+
+</div>
+
+<script>
+    const passwordInput = document.getElementById("clave");
+    const togglePassword = document.getElementById("togglePassword");
+    const capsWarning = document.getElementById("capsWarning");
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const usuarioInput = document.getElementById("usuario");
+
+    togglePassword.addEventListener("click", function () {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+        togglePassword.textContent = isPassword ? "🙈" : "👁";
+        togglePassword.setAttribute(
+            "aria-label",
+            isPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+        );
+
+        passwordInput.focus();
+    });
+
+    passwordInput.addEventListener("keyup", function (event) {
+        const capsLockActivo = event.getModifierState && event.getModifierState("CapsLock");
+
+        if (capsLockActivo) {
+            capsWarning.classList.add("show");
+        } else {
+            capsWarning.classList.remove("show");
+        }
+    });
+
+    passwordInput.addEventListener("blur", function () {
+        capsWarning.classList.remove("show");
+    });
+
+    loginForm.addEventListener("submit", function () {
+        usuarioInput.value = usuarioInput.value.trim();
+
+        loginButton.disabled = true;
+        loginButton.textContent = "Ingresando...";
+    });
+</script>
+
+</body>
+</html>

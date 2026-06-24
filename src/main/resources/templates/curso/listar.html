@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Gestión de Cursos</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Listado de Cursos</h2>
+                        <p>Registro de cursos según nivel educativo, área académica y estado.</p>
+                    </div>
+
+                    <a th:href="@{/cursos/nuevo}" class="btn btn-primary">
+                        + Nuevo Curso
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="tabla">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Curso</th>
+                            <th>Nivel</th>
+                            <th>Área</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:if="${listaCursos == null or #lists.isEmpty(listaCursos)}">
+                            <td colspan="6" style="text-align: center; padding: 25px;">
+                                No hay cursos registrados.
+                            </td>
+                        </tr>
+
+                        <tr th:each="curso : ${listaCursos}">
+                            <td th:text="${curso.id_curso}">1</td>
+
+                            <td th:text="${curso.nombre != null ? curso.nombre : 'Sin nombre'}">
+                                Curso
+                            </td>
+
+                            <td th:text="${curso.nivel != null ? curso.nivel : 'Sin nivel'}">
+                                Nivel
+                            </td>
+
+                            <td th:text="${curso.area != null ? curso.area : 'Sin área'}">
+                                Área
+                            </td>
+
+                            <td>
+                                <span th:if="${curso.estado == 'Activo'}"
+                                      class="badge badge-activo"
+                                      th:text="${curso.estado}">
+                                    Activo
+                                </span>
+
+                                <span th:if="${curso.estado != 'Activo'}"
+                                      class="badge badge-inactivo"
+                                      th:text="${curso.estado != null ? curso.estado : 'Sin estado'}">
+                                    Inactivo
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="acciones">
+                                    <a th:href="@{/cursos/editar/{id}(id=${curso.id_curso})}"
+                                       class="btn btn-warning">
+                                        Editar
+                                    </a>
+
+                                    <a th:href="@{/cursos/eliminar/{id}(id=${curso.id_curso})}"
+                                       class="btn btn-danger"
+                                       onclick="return confirm('¿Está seguro de eliminar este curso?');">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

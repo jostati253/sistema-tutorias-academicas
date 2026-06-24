@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Gestión de Horarios</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Listado de Horarios</h2>
+                        <p>Programación de clases según docente, aula, día y hora.</p>
+                    </div>
+
+                    <a th:href="@{/horarios/nuevo}" class="btn btn-primary">
+                        + Nuevo Horario
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="tabla">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Día</th>
+                            <th>Hora Inicio</th>
+                            <th>Hora Fin</th>
+                            <th>Aula</th>
+                            <th>Docente</th>
+                            <th>Curso</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:if="${listaHorarios == null or #lists.isEmpty(listaHorarios)}">
+                            <td colspan="9" style="text-align: center; padding: 25px;">
+                                No hay horarios registrados.
+                            </td>
+                        </tr>
+
+                        <tr th:each="horario : ${listaHorarios}">
+                            <td th:text="${horario.id_horario}">1</td>
+
+                            <td th:text="${horario.dia != null ? horario.dia : 'Sin día'}">
+                                Día
+                            </td>
+
+                            <td th:text="${horario.hora_inicio != null ? horario.hora_inicio : 'Sin hora'}">
+                                Hora inicio
+                            </td>
+
+                            <td th:text="${horario.hora_fin != null ? horario.hora_fin : 'Sin hora'}">
+                                Hora fin
+                            </td>
+
+                            <td th:text="${horario.aula != null ? horario.aula : 'Sin aula'}">
+                                Aula
+                            </td>
+
+                            <td>
+                                <span th:if="${horario.docente != null}"
+                                      th:text="${horario.docente.nombres + ' ' + horario.docente.apellidos}">
+                                    Docente
+                                </span>
+
+                                <span th:if="${horario.docente == null}">
+                                    Sin docente
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${horario.docente != null}"
+                                      th:text="${horario.docente.curso != null ? horario.docente.curso : 'Sin curso'}">
+                                    Curso
+                                </span>
+
+                                <span th:if="${horario.docente == null}">
+                                    Sin curso
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${horario.estado == 'Activo'}"
+                                      class="badge badge-activo"
+                                      th:text="${horario.estado}">
+                                    Activo
+                                </span>
+
+                                <span th:if="${horario.estado != 'Activo'}"
+                                      class="badge badge-inactivo"
+                                      th:text="${horario.estado != null ? horario.estado : 'Sin estado'}">
+                                    Inactivo
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="acciones">
+                                    <a th:href="@{/horarios/editar/{id}(id=${horario.id_horario})}"
+                                       class="btn btn-warning">
+                                        Editar
+                                    </a>
+
+                                    <a th:href="@{/horarios/eliminar/{id}(id=${horario.id_horario})}"
+                                       class="btn btn-danger"
+                                       onclick="return confirm('¿Está seguro de eliminar este horario?');">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

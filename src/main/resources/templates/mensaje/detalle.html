@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Mensaje | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Detalle del Mensaje</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2 th:text="${mensaje.asunto != null and mensaje.asunto != '' ? mensaje.asunto : 'Mensaje sin asunto'}">
+                            Asunto del mensaje
+                        </h2>
+                        <p>Detalle completo del mensaje interno.</p>
+                    </div>
+
+                    <a th:href="@{/mensajes}" class="btn btn-secondary">
+                        Volver
+                    </a>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Emisor</label>
+                        <input type="text"
+                               th:value="${mensaje.emisor != null ? mensaje.emisor.nombreUsuario + ' - ' + (mensaje.emisor.rol != null ? mensaje.emisor.rol.nombre_rol : 'Sin rol') : 'Sin emisor'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Receptor</label>
+                        <input type="text"
+                               th:value="${mensaje.receptor != null ? mensaje.receptor.nombreUsuario + ' - ' + (mensaje.receptor.rol != null ? mensaje.receptor.rol.nombre_rol : 'Sin rol') : 'Sin receptor'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de envío</label>
+                        <input type="text"
+                               th:value="${mensaje.fecha_envio != null ? mensaje.fecha_envio : 'Sin fecha'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de mensaje</label>
+                        <input type="text"
+                               th:value="${mensaje.tipo_mensaje != null ? mensaje.tipo_mensaje : 'Sin tipo'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado de lectura</label>
+                        <input type="text"
+                               th:value="${mensaje.estado_mensaje != null ? mensaje.estado_mensaje : 'Sin estado'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado del registro</label>
+                        <input type="text"
+                               th:value="${mensaje.estado != null ? mensaje.estado : 'Sin estado'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Contenido del mensaje</label>
+                        <textarea rows="8"
+                                  readonly
+                                  th:text="${mensaje.contenido != null and mensaje.contenido != '' ? mensaje.contenido : 'Sin contenido'}"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/mensajes/editar/{id}(id=${mensaje.id_mensaje})}"
+                       class="btn btn-warning">
+                        Editar Mensaje
+                    </a>
+
+                    <a th:href="@{/mensajes}" class="btn btn-secondary">
+                        Regresar a Mensajes
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

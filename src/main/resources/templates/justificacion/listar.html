@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justificaciones | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Gestión de Justificaciones</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Listado de Justificaciones</h2>
+                        <p>Solicitudes de justificación de faltas, tardanzas o inasistencias.</p>
+                    </div>
+
+                    <a th:href="@{/justificaciones/nuevo}" class="btn btn-primary">
+                        + Nueva Justificación
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="tabla">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Estudiante</th>
+                            <th>Solicitante</th>
+                            <th>Revisor</th>
+                            <th>Fecha Falta</th>
+                            <th>Fecha Solicitud</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:if="${listaJustificaciones == null or #lists.isEmpty(listaJustificaciones)}">
+                            <td colspan="9" style="text-align: center; padding: 25px;">
+                                No hay justificaciones registradas.
+                            </td>
+                        </tr>
+
+                        <tr th:each="justificacion : ${listaJustificaciones}">
+                            <td th:text="${justificacion.id_justificacion}">1</td>
+
+                            <td>
+                                <span th:if="${justificacion.estudiante != null}"
+                                      th:text="${justificacion.estudiante.nombres + ' ' + justificacion.estudiante.apellidos}">
+                                    Estudiante
+                                </span>
+
+                                <span th:if="${justificacion.estudiante == null}">
+                                    Sin estudiante
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${justificacion.solicitante != null}"
+                                      th:text="${justificacion.solicitante.nombreUsuario}">
+                                    Solicitante
+                                </span>
+
+                                <span th:if="${justificacion.solicitante == null}">
+                                    Sin solicitante
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${justificacion.revisor != null}"
+                                      th:text="${justificacion.revisor.nombreUsuario}">
+                                    Revisor
+                                </span>
+
+                                <span th:if="${justificacion.revisor == null}">
+                                    Sin revisor
+                                </span>
+                            </td>
+
+                            <td th:text="${justificacion.fecha_falta != null ? justificacion.fecha_falta : 'Sin fecha'}">
+                                Fecha falta
+                            </td>
+
+                            <td th:text="${justificacion.fecha_solicitud != null ? justificacion.fecha_solicitud : 'Sin fecha'}">
+                                Fecha solicitud
+                            </td>
+
+                            <td th:text="${justificacion.motivo != null ? justificacion.motivo : 'Sin motivo'}">
+                                Motivo
+                            </td>
+
+                            <td>
+                                <span th:if="${justificacion.estado_justificacion == 'Aprobado'}"
+                                      class="badge badge-activo"
+                                      th:text="${justificacion.estado_justificacion}">
+                                    Aprobado
+                                </span>
+
+                                <span th:if="${justificacion.estado_justificacion != 'Aprobado'}"
+                                      class="badge badge-inactivo"
+                                      th:text="${justificacion.estado_justificacion != null ? justificacion.estado_justificacion : 'Sin estado'}">
+                                    Estado
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="acciones">
+                                    <a th:href="@{/justificaciones/ver/{id}(id=${justificacion.id_justificacion})}"
+                                       class="btn btn-primary">
+                                        Ver
+                                    </a>
+
+                                    <a th:href="@{/justificaciones/editar/{id}(id=${justificacion.id_justificacion})}"
+                                       class="btn btn-warning">
+                                        Editar
+                                    </a>
+
+                                    <a th:href="@{/justificaciones/eliminar/{id}(id=${justificacion.id_justificacion})}"
+                                       class="btn btn-danger"
+                                       onclick="return confirm('¿Está seguro de eliminar esta justificación?');">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

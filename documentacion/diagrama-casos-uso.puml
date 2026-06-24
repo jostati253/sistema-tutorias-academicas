@@ -1,0 +1,84 @@
+@startuml
+left to right direction
+
+actor Administrador
+actor Tutor
+actor "Usuario de Consulta" as Consulta
+actor Estudiante
+actor "Padre de Familia" as Padre
+
+rectangle "Sistema Web de Gestión de Tutorías Académicas" {
+
+  usecase "Iniciar sesión" as UC_Login
+  usecase "Gestionar usuarios y roles" as UC_Usuarios
+
+  usecase "Gestionar estudiantes" as UC_Estudiantes
+  usecase "Gestionar tutores" as UC_Tutores
+  usecase "Gestionar docentes" as UC_Docentes
+  usecase "Gestionar aulas" as UC_Aulas
+  usecase "Gestionar cursos" as UC_Cursos
+  usecase "Gestionar horarios" as UC_Horarios
+  usecase "Gestionar matrículas" as UC_Matriculas
+
+  usecase "Registrar sesión de tutoría" as UC_Sesion
+  usecase "Registrar asistencia" as UC_Asistencia
+  usecase "Registrar notas" as UC_Notas
+  usecase "Registrar tareas" as UC_Tareas
+  usecase "Registrar justificaciones" as UC_Justificaciones
+  usecase "Enviar mensajes" as UC_Mensajes
+
+  usecase "Consultar estudiante por nombre o código" as UC_BuscarEstudiante
+  usecase "Consultar historial de tutorías" as UC_Historial
+
+  usecase "Generar reporte de tutorías realizadas" as UC_ReporteTutorias
+  usecase "Generar reporte de asistencia por estudiante" as UC_ReporteAsistencia
+  usecase "Exportar reporte PDF con Jasper Reports" as UC_Jasper
+}
+
+Administrador --> UC_Login
+Administrador --> UC_Usuarios
+Administrador --> UC_Estudiantes
+Administrador --> UC_Tutores
+Administrador --> UC_Docentes
+Administrador --> UC_Aulas
+Administrador --> UC_Cursos
+Administrador --> UC_Horarios
+Administrador --> UC_Matriculas
+Administrador --> UC_Sesion
+Administrador --> UC_Asistencia
+Administrador --> UC_Notas
+Administrador --> UC_Tareas
+Administrador --> UC_Justificaciones
+Administrador --> UC_Mensajes
+Administrador --> UC_BuscarEstudiante
+Administrador --> UC_Historial
+Administrador --> UC_ReporteTutorias
+Administrador --> UC_ReporteAsistencia
+Administrador --> UC_Jasper
+
+Tutor --> UC_Login
+Tutor --> UC_Sesion
+Tutor --> UC_Asistencia
+Tutor --> UC_Mensajes
+Tutor --> UC_Historial
+Tutor --> UC_ReporteTutorias
+Tutor --> UC_ReporteAsistencia
+
+Consulta --> UC_Login
+Consulta --> UC_BuscarEstudiante
+Consulta --> UC_Historial
+Consulta --> UC_ReporteTutorias
+Consulta --> UC_ReporteAsistencia
+
+Estudiante --> UC_Login
+Estudiante --> UC_Mensajes
+Estudiante --> UC_Justificaciones
+
+Padre --> UC_Login
+Padre --> UC_Mensajes
+Padre --> UC_Justificaciones
+Padre --> UC_ReporteAsistencia
+
+UC_ReporteTutorias ..> UC_Jasper : <<include>>
+
+@enduml

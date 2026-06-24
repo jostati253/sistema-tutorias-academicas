@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Bandeja de Mensajes</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Mensajes del Sistema</h2>
+                        <p>Comunicación interna entre estudiantes, padres, docentes, tutores y coordinación.</p>
+                    </div>
+
+                    <a th:href="@{/mensajes/nuevo}" class="btn btn-primary">
+                        + Nuevo Mensaje
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="tabla">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Emisor</th>
+                            <th>Receptor</th>
+                            <th>Asunto</th>
+                            <th>Tipo</th>
+                            <th>Fecha</th>
+                            <th>Lectura</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:if="${listaMensajes == null or #lists.isEmpty(listaMensajes)}">
+                            <td colspan="9" style="text-align: center; padding: 25px;">
+                                No hay mensajes registrados.
+                            </td>
+                        </tr>
+
+                        <tr th:each="mensaje : ${listaMensajes}">
+                            <td th:text="${mensaje.id_mensaje}">1</td>
+
+                            <td>
+                                <span th:if="${mensaje.emisor != null}"
+                                      th:text="${mensaje.emisor.nombreUsuario}">
+                                    Emisor
+                                </span>
+
+                                <span th:if="${mensaje.emisor == null}">
+                                    Sin emisor
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${mensaje.receptor != null}"
+                                      th:text="${mensaje.receptor.nombreUsuario}">
+                                    Receptor
+                                </span>
+
+                                <span th:if="${mensaje.receptor == null}">
+                                    Sin receptor
+                                </span>
+                            </td>
+
+                            <td th:text="${mensaje.asunto != null and mensaje.asunto != '' ? mensaje.asunto : 'Sin asunto'}">
+                                Asunto
+                            </td>
+
+                            <td th:text="${mensaje.tipo_mensaje != null ? mensaje.tipo_mensaje : 'Sin tipo'}">
+                                Tipo
+                            </td>
+
+                            <td th:text="${mensaje.fecha_envio != null ? mensaje.fecha_envio : 'Sin fecha'}">
+                                Fecha
+                            </td>
+
+                            <td>
+                                <span th:if="${mensaje.estado_mensaje == 'Leído'}"
+                                      class="badge badge-activo"
+                                      th:text="${mensaje.estado_mensaje}">
+                                    Leído
+                                </span>
+
+                                <span th:if="${mensaje.estado_mensaje != 'Leído'}"
+                                      class="badge badge-inactivo"
+                                      th:text="${mensaje.estado_mensaje != null ? mensaje.estado_mensaje : 'No leído'}">
+                                    No leído
+                                </span>
+                            </td>
+
+                            <td th:text="${mensaje.estado != null ? mensaje.estado : 'Sin estado'}">
+                                Estado
+                            </td>
+
+                            <td>
+                                <div class="acciones">
+                                    <a th:href="@{/mensajes/ver/{id}(id=${mensaje.id_mensaje})}"
+                                       class="btn btn-primary">
+                                        Ver
+                                    </a>
+
+                                    <a th:href="@{/mensajes/editar/{id}(id=${mensaje.id_mensaje})}"
+                                       class="btn btn-warning">
+                                        Editar
+                                    </a>
+
+                                    <a th:href="@{/mensajes/eliminar/{id}(id=${mensaje.id_mensaje})}"
+                                       class="btn btn-danger"
+                                       onclick="return confirm('¿Está seguro de eliminar este mensaje?');">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

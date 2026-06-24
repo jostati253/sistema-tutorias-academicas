@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes Académicos | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+        <nav class="menu">
+            <a th:href="@{/}"
+               th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+                📊 Dashboard
+            </a>
+
+            <a th:href="@{/aulas}"
+               th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+                🏫 Aulas
+            </a>
+
+            <a th:href="@{/matriculas}"
+               th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+                📋 Matrículas
+            </a>
+
+            <a th:href="@{/estudiantes}"
+               th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+                🎓 Estudiantes
+            </a>
+
+            <a th:href="@{/tutores}"
+               th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+                👨‍🏫 Tutores
+            </a>
+
+            <a th:href="@{/cursos}"
+               th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+                📘 Cursos
+            </a>
+
+            <a th:href="@{/docentes}"
+               th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+                📚 Docentes
+            </a>
+
+            <a th:href="@{/horarios}"
+               th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+                🕒 Horarios
+            </a>
+
+            <a th:href="@{/sesiones}"
+               th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+                📝 Sesiones
+            </a>
+
+            <a th:href="@{/sesiones/historial}"
+               th:classappend="${#strings.startsWith(rutaActual, '/sesiones/historial') ? 'activo' : ''}">
+                📋 Historial Tutorías
+            </a>
+
+            <a th:href="@{/notas}"
+               th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+                📄 Notas
+            </a>
+
+            <a th:href="@{/asistencias}"
+               th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+                ⏱️ Asistencias
+            </a>
+
+            <a th:href="@{/tareas}"
+               th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+                📚 Tareas
+            </a>
+
+            <a th:href="@{/mensajes}"
+               th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+                📩 Mensajes
+            </a>
+
+            <a th:href="@{/justificaciones}"
+               th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+                📌 Justificaciones
+            </a>
+
+            <a th:href="@{/reportes}"
+               th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+                📄 Reportes
+            </a>
+
+            <a th:href="@{/usuarios}"
+               th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+                ⚙️ Usuarios
+            </a>
+
+            <hr style="margin:15px 0;">
+
+            <a th:href="@{/logout}">
+                🚪 Cerrar Sesión
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Reportes Académicos</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>Estudiantes</h3>
+                    <strong th:text="${totalEstudiantes != null ? totalEstudiantes : 0}">0</strong>
+                    <span>Registrados</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tutores</h3>
+                    <strong th:text="${totalTutores != null ? totalTutores : 0}">0</strong>
+                    <span>Asignados</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Docentes</h3>
+                    <strong th:text="${totalDocentes != null ? totalDocentes : 0}">0</strong>
+                    <span>Registrados</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Horarios</h3>
+                    <strong th:text="${totalHorarios != null ? totalHorarios : 0}">0</strong>
+                    <span>Programados</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Sesiones</h3>
+                    <strong th:text="${totalSesiones != null ? totalSesiones : 0}">0</strong>
+                    <span>Tutorías registradas</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Aulas</h3>
+                    <strong th:text="${totalAulas != null ? totalAulas : 0}">0</strong>
+                    <span>Primaria y secundaria</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Matrículas</h3>
+                    <strong th:text="${totalMatriculas != null ? totalMatriculas : 0}">0</strong>
+                    <span>Año académico</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Notas</h3>
+                    <strong th:text="${totalNotas != null ? totalNotas : 0}">0</strong>
+                    <span>Calificaciones</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Asistencias</h3>
+                    <strong th:text="${totalAsistencias != null ? totalAsistencias : 0}">0</strong>
+                    <span>Control diario</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tareas</h3>
+                    <strong th:text="${totalTareas != null ? totalTareas : 0}">0</strong>
+                    <span>Actividades asignadas</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Mensajes</h3>
+                    <strong th:text="${totalMensajes != null ? totalMensajes : 0}">0</strong>
+                    <span>Comunicación interna</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Justificaciones</h3>
+                    <strong th:text="${totalJustificaciones != null ? totalJustificaciones : 0}">0</strong>
+                    <span>Faltas y tardanzas</span>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="reporte-header">
+                    <h2>Centro de Reportes del Sistema</h2>
+                    <p><strong>Sistema:</strong> Sistema Web de Gestión de Tutorías Académicas</p>
+                    <p><strong>Descripción:</strong> Panel centralizado para consultar e imprimir reportes académicos, administrativos y de seguimiento escolar.</p>
+                    <p><strong>Usuario:</strong> <span th:text="${session.nombreUsuario}">Usuario</span></p>
+                </div>
+
+                <div class="card-header">
+                    <div>
+                        <h2>Reportes disponibles</h2>
+                        <p>Seleccione el reporte que desea visualizar o imprimir.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <a th:href="@{/reportes/tutorias}" class="btn btn-primary">
+                        Reporte de Tutorías Realizadas
+                    </a>
+
+                    <a th:href="@{/reportes/sesiones}" class="btn btn-primary">
+                        Reporte de Sesiones
+                    </a>
+
+                    <a th:href="@{/reportes/asistencias}" class="btn btn-primary">
+                        Reporte de Asistencias
+                    </a>
+
+                    <a th:href="@{/reportes/notas}" class="btn btn-primary">
+                        Reporte de Notas
+                    </a>
+
+                    <a th:href="@{/reportes/justificaciones}" class="btn btn-primary">
+                        Reporte de Justificaciones
+                    </a>
+
+                    <a th:href="@{/reportes/estudiantes}" class="btn btn-secondary">
+                        Reporte de Estudiantes
+                    </a>
+
+                    <a th:href="@{/reportes/aulas}" class="btn btn-secondary">
+                        Reporte de Aulas
+                    </a>
+
+                    <a th:href="@{/reportes/matriculas}" class="btn btn-secondary">
+                        Reporte de Matrículas
+                    </a>
+
+                    <a th:href="@{/reportes/tutores}" class="btn btn-secondary">
+                        Reporte de Tutores
+                    </a>
+
+                    <a th:href="@{/reportes/docentes}" class="btn btn-secondary">
+                        Reporte de Docentes
+                    </a>
+
+                    <a th:href="@{/reportes/cursos}" class="btn btn-secondary">
+                        Reporte de Cursos
+                    </a>
+
+                    <a th:href="@{/reportes/horarios}" class="btn btn-secondary">
+                        Reporte de Horarios
+                    </a>
+
+                    <a th:href="@{/reportes/tareas}" class="btn btn-secondary">
+                        Reporte de Tareas
+                    </a>
+
+                    <a th:href="@{/reportes/mensajes}" class="btn btn-secondary">
+                        Reporte de Mensajes
+                    </a>
+                </div>
+
+                <div class="reporte-footer">
+                    Los reportes permiten analizar la información académica, asistencia, rendimiento, comunicación institucional y seguimiento tutorial.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Sesiones | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Reporte de Sesiones</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="reporte-header">
+                    <h2>Reporte de Sesiones de Tutoría</h2>
+                    <p><strong>Sistema:</strong> Sistema Web de Gestión de Tutorías Académicas</p>
+                    <p><strong>Descripción:</strong> Registro de acompañamientos tutoriales realizados a estudiantes.</p>
+                    <p><strong>Usuario:</strong> <span th:text="${session.nombreUsuario}">Usuario</span></p>
+                </div>
+
+                <div class="reporte-info">
+                    <div class="info-box">
+                        <strong>Total de sesiones</strong>
+                        <span th:text="${listaSesiones != null ? #lists.size(listaSesiones) : 0}">0</span>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Tipo de reporte</strong>
+                        <span>Seguimiento tutorial</span>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Finalidad</strong>
+                        <span>Acompañamiento académico</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="window.print()" class="btn btn-primary">
+                        Imprimir Reporte
+                    </button>
+
+                    <a th:href="@{/reportes}" class="btn btn-secondary">
+                        Volver
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="tabla">
+                        <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estudiante</th>
+                            <th>Tutor</th>
+                            <th>Asistencia</th>
+                            <th>Estado</th>
+                            <th>Observaciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:if="${listaSesiones == null or #lists.isEmpty(listaSesiones)}">
+                            <td colspan="7" style="text-align: center; padding: 25px;">
+                                No hay sesiones registradas.
+                            </td>
+                        </tr>
+
+                        <tr th:each="sesion : ${listaSesiones}">
+                            <td th:text="${sesion.fecha}">2026-01-01</td>
+                            <td th:text="${sesion.hora}">08:00</td>
+
+                            <td th:text="${sesion.estudiante != null 
+                                    ? sesion.estudiante.nombres + ' ' + sesion.estudiante.apellidos 
+                                    : 'Sin estudiante'}">
+                                Estudiante
+                            </td>
+
+                            <td th:text="${sesion.tutor != null 
+                                    ? sesion.tutor.nombres + ' ' + sesion.tutor.apellidos 
+                                    : 'Sin tutor'}">
+                                Tutor
+                            </td>
+
+                            <td th:text="${sesion.asistencia}">Presente</td>
+
+                            <td>
+                                <span th:if="${sesion.estado == 'Activo' or sesion.estado == 'Realizada'}"
+                                      class="badge badge-activo"
+                                      th:text="${sesion.estado}">
+                                    Activo
+                                </span>
+
+                                <span th:if="${sesion.estado != 'Activo' and sesion.estado != 'Realizada'}"
+                                      class="badge badge-inactivo"
+                                      th:text="${sesion.estado}">
+                                    Inactivo
+                                </span>
+                            </td>
+
+                            <td th:text="${sesion.observaciones}">Observaciones</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="reporte-footer">
+                    Las observaciones permiten evidenciar el proceso de seguimiento académico realizado.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

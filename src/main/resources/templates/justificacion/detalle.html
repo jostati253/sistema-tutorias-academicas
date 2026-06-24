@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Justificación | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Detalle de Justificación</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Información de la Justificación</h2>
+                        <p>Detalle completo de la solicitud, el motivo y la respuesta del revisor.</p>
+                    </div>
+
+                    <a th:href="@{/justificaciones}" class="btn btn-secondary">
+                        Volver
+                    </a>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Código</label>
+                        <input type="text"
+                               th:value="${justificacion.id_justificacion}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estudiante</label>
+                        <input type="text"
+                               th:value="${justificacion.estudiante != null ? justificacion.estudiante.nombres + ' ' + justificacion.estudiante.apellidos : 'Sin estudiante'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Solicitante</label>
+                        <input type="text"
+                               th:value="${justificacion.solicitante != null ? justificacion.solicitante.nombreUsuario : 'Sin solicitante'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Revisor</label>
+                        <input type="text"
+                               th:value="${justificacion.revisor != null ? justificacion.revisor.nombreUsuario : 'Sin revisor'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de falta</label>
+                        <input type="text"
+                               th:value="${justificacion.fecha_falta != null ? justificacion.fecha_falta : 'Sin fecha'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de solicitud</label>
+                        <input type="text"
+                               th:value="${justificacion.fecha_solicitud != null ? justificacion.fecha_solicitud : 'Sin fecha'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Motivo</label>
+                        <input type="text"
+                               th:value="${justificacion.motivo != null ? justificacion.motivo : 'Sin motivo'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado de justificación</label>
+                        <input type="text"
+                               th:value="${justificacion.estado_justificacion != null ? justificacion.estado_justificacion : 'Sin estado'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Descripción</label>
+                        <textarea rows="6"
+                                  readonly
+                                  th:text="${justificacion.descripcion != null and justificacion.descripcion != '' ? justificacion.descripcion : 'Sin descripción'}"></textarea>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Respuesta del revisor</label>
+                        <textarea rows="6"
+                                  readonly
+                                  th:text="${justificacion.respuesta != null and justificacion.respuesta != '' ? justificacion.respuesta : 'Sin respuesta registrada'}"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/justificaciones/editar/{id}(id=${justificacion.id_justificacion})}"
+                       class="btn btn-warning">
+                        Editar Justificación
+                    </a>
+
+                    <a th:href="@{/justificaciones}" class="btn btn-secondary">
+                        Regresar al Listado
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

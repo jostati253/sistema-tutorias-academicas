@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}" class="activo">📊 Dashboard</a>
+		    <a th:href="@{/aulas}">🏫 Aulas</a>
+		    <a th:href="@{/matriculas}">📋 Matrículas</a>
+		    <a th:href="@{/estudiantes}">🎓 Estudiantes</a>
+		    <a th:href="@{/tutores}">👨‍🏫 Tutores</a>
+		    <a th:href="@{/cursos}">📘 Cursos</a>
+		    <a th:href="@{/docentes}">📚 Docentes</a>
+		    <a th:href="@{/horarios}">🕒 Horarios</a>
+		    <a th:href="@{/sesiones}">📝 Sesiones</a>
+		    <a th:href="@{/sesiones/historial}">📋 Historial Tutorías</a>
+		    <a th:href="@{/notas}">📄 Notas</a>
+		    <a th:href="@{/asistencias}">⏱️ Asistencias</a>
+		    <a th:href="@{/tareas}">📚 Tareas</a>
+		    <a th:href="@{/mensajes}">📩 Mensajes</a>
+		    <a th:href="@{/justificaciones}">📌 Justificaciones</a>
+		    <a th:href="@{/reportes}">📄 Reportes</a>
+			<a th:href="@{/sesiones/historial}" class="btn btn-secondary">
+			    Ver Historial de Tutorías
+			</a>
+		    <a th:href="@{/usuarios}">⚙️ Usuarios</a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">🚪 Cerrar Sesión</a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Dashboard Principal</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Estudiantes</h3>
+                    <strong th:text="${totalEstudiantes != null ? totalEstudiantes : 0}">0</strong>
+                    <span>Registrados en el sistema</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Tutores</h3>
+                    <strong th:text="${totalTutores != null ? totalTutores : 0}">0</strong>
+                    <span>Asignados por aula</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Docentes</h3>
+                    <strong th:text="${totalDocentes != null ? totalDocentes : 0}">0</strong>
+                    <span>Docentes registrados</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Horarios Activos</h3>
+                    <strong th:text="${totalHorarios != null ? totalHorarios : 0}">0</strong>
+                    <span>Horarios programados</span>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Sesiones Registradas</h3>
+                    <strong th:text="${totalSesiones != null ? totalSesiones : 0}">0</strong>
+                    <span>Tutorías realizadas</span>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2 th:if="${session.rolUsuario == 'Administrador'}">
+                            Panel de Administración General
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == 'Director'}">
+                            Panel de Supervisión Institucional
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == 'Coordinador Académico'}">
+                            Panel de Coordinación Académica
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == 'Tutor de Aula'}">
+                            Panel de Tutoría de Aula
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == 'Docente de Curso'}">
+                            Panel Docente
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == 'Estudiante'}">
+                            Panel del Estudiante
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == 'Padre de Familia'}">
+                            Panel del Padre de Familia
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == 'Consulta'}">
+                            Panel de Consulta
+                        </h2>
+
+                        <h2 th:if="${session.rolUsuario == null}">
+                            Panel del Sistema
+                        </h2>
+
+                        <p>Bienvenido al Sistema Web de Gestión de Tutorías Académicas.</p>
+                    </div>
+                </div>
+
+                <p th:if="${session.rolUsuario == 'Administrador'}">
+                    Usted cuenta con acceso completo para administrar estudiantes, tutores, docentes, aulas,
+                    matrículas, horarios, sesiones, notas, asistencias, tareas, mensajes, justificaciones,
+                    reportes, usuarios y roles del sistema.
+                </p>
+
+                <p th:if="${session.rolUsuario == 'Director'}">
+                    Usted puede supervisar la información académica institucional, revisar reportes,
+                    monitorear sesiones de tutoría y analizar el avance general del colegio.
+                </p>
+
+                <p th:if="${session.rolUsuario == 'Coordinador Académico'}">
+                    Usted puede gestionar estudiantes, tutores, docentes, aulas, horarios, sesiones de tutoría,
+                    notas, asistencias, tareas y reportes académicos para el seguimiento institucional.
+                </p>
+
+                <p th:if="${session.rolUsuario == 'Tutor de Aula'}">
+                    Usted puede registrar sesiones de tutoría, revisar estudiantes asignados, controlar asistencias,
+                    gestionar mensajes y consultar reportes relacionados con el acompañamiento académico de su aula.
+                </p>
+
+                <p th:if="${session.rolUsuario == 'Docente de Curso'}">
+                    Usted puede consultar sus horarios, revisar cursos asignados, registrar notas,
+                    gestionar tareas, mensajes y realizar seguimiento académico de sus estudiantes.
+                </p>
+
+                <p th:if="${session.rolUsuario == 'Estudiante'}">
+                    Usted puede consultar sus cursos, notas, asistencias, tareas pendientes, mensajes
+                    y registrar justificaciones cuando corresponda.
+                </p>
+
+                <p th:if="${session.rolUsuario == 'Padre de Familia'}">
+                    Usted puede consultar el rendimiento académico, notas, asistencias, tardanzas,
+                    mensajes y seguimiento tutorial de su hijo.
+                </p>
+
+                <p th:if="${session.rolUsuario == 'Consulta'}">
+                    Usted cuenta con acceso limitado para revisar reportes académicos autorizados.
+                </p>
+
+                <div class="form-actions">
+                    <a th:href="@{/reportes}" class="btn btn-primary"
+                       th:if="${session.rolUsuario == 'Administrador' or session.rolUsuario == 'Director' or session.rolUsuario == 'Coordinador Académico' or session.rolUsuario == 'Tutor de Aula' or session.rolUsuario == 'Docente de Curso' or session.rolUsuario == 'Padre de Familia' or session.rolUsuario == 'Consulta'}">
+                        Ver Reportes
+                    </a>
+
+                    <a th:href="@{/mensajes}" class="btn btn-secondary"
+                       th:if="${session.rolUsuario == 'Administrador' or session.rolUsuario == 'Director' or session.rolUsuario == 'Coordinador Académico' or session.rolUsuario == 'Tutor de Aula' or session.rolUsuario == 'Docente de Curso' or session.rolUsuario == 'Estudiante' or session.rolUsuario == 'Padre de Familia'}">
+                        Ir a Mensajes
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

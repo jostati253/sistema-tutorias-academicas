@@ -1,0 +1,215 @@
+@startuml
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #F9FAFB
+  BorderColor #111827
+  ArrowColor #111827
+}
+
+title Modelo Entidad-Relación - Sistema Web de Gestión de Tutorías Académicas
+
+entity "rol" as rol {
+  * id_rol : INT <<PK>>
+  --
+  nombre_rol : VARCHAR
+  descripcion : VARCHAR
+  estado : VARCHAR
+}
+
+entity "usuario" as usuario {
+  * id_usuario : INT <<PK>>
+  --
+  nombre_usuario : VARCHAR
+  clave : VARCHAR
+  estado : VARCHAR
+  id_rol : INT <<FK>>
+  id_estudiante : INT <<FK>>
+}
+
+entity "estudiante" as estudiante {
+  * id_estudiante : INT <<PK>>
+  --
+  codigo : VARCHAR
+  nombres : VARCHAR
+  apellidos : VARCHAR
+  grado : VARCHAR
+  seccion : VARCHAR
+  correo : VARCHAR
+  estado : VARCHAR
+}
+
+entity "tutor" as tutor {
+  * id_tutor : INT <<PK>>
+  --
+  nombres : VARCHAR
+  apellidos : VARCHAR
+  correo : VARCHAR
+  especialidad : VARCHAR
+  nivel : VARCHAR
+  grado_asignado : VARCHAR
+  seccion_asignada : VARCHAR
+  estado : VARCHAR
+}
+
+entity "docente" as docente {
+  * id_docente : INT <<PK>>
+  --
+  nombres : VARCHAR
+  apellidos : VARCHAR
+  correo : VARCHAR
+  especialidad : VARCHAR
+  nivel : VARCHAR
+  estado : VARCHAR
+}
+
+entity "aula" as aula {
+  * id_aula : INT <<PK>>
+  --
+  nivel : VARCHAR
+  grado : VARCHAR
+  seccion : VARCHAR
+  turno : VARCHAR
+  estado : VARCHAR
+}
+
+entity "curso" as curso {
+  * id_curso : INT <<PK>>
+  --
+  nombre : VARCHAR
+  nivel : VARCHAR
+  grado : VARCHAR
+  estado : VARCHAR
+}
+
+entity "matricula" as matricula {
+  * id_matricula : INT <<PK>>
+  --
+  anio_academico : VARCHAR
+  estado : VARCHAR
+  id_estudiante : INT <<FK>>
+  id_aula : INT <<FK>>
+}
+
+entity "horario" as horario {
+  * id_horario : INT <<PK>>
+  --
+  dia : VARCHAR
+  hora_inicio : TIME
+  hora_fin : TIME
+  estado : VARCHAR
+  id_tutor : INT <<FK>>
+  id_docente : INT <<FK>>
+  id_curso : INT <<FK>>
+  id_aula : INT <<FK>>
+}
+
+entity "sesion_tutoria" as sesion {
+  * id_sesion : INT <<PK>>
+  --
+  fecha : DATE
+  hora : TIME
+  asistencia : VARCHAR
+  observaciones : TEXT
+  estado : VARCHAR
+  id_estudiante : INT <<FK>>
+  id_tutor : INT <<FK>>
+}
+
+entity "asistencia" as asistencia {
+  * id_asistencia : INT <<PK>>
+  --
+  fecha : DATE
+  estado_asistencia : VARCHAR
+  observacion : VARCHAR
+  estado : VARCHAR
+  id_estudiante : INT <<FK>>
+  id_aula : INT <<FK>>
+}
+
+entity "nota" as nota {
+  * id_nota : INT <<PK>>
+  --
+  bimestre : VARCHAR
+  nota : DECIMAL
+  fecha_registro : DATE
+  estado : VARCHAR
+  id_estudiante : INT <<FK>>
+  id_curso : INT <<FK>>
+  id_docente : INT <<FK>>
+}
+
+entity "tarea" as tarea {
+  * id_tarea : INT <<PK>>
+  --
+  titulo : VARCHAR
+  descripcion : TEXT
+  fecha_entrega : DATE
+  estado_tarea : VARCHAR
+  estado : VARCHAR
+  id_curso : INT <<FK>>
+  id_docente : INT <<FK>>
+  id_aula : INT <<FK>>
+}
+
+entity "mensaje" as mensaje {
+  * id_mensaje : INT <<PK>>
+  --
+  asunto : VARCHAR
+  contenido : TEXT
+  fecha_envio : DATETIME
+  tipo_mensaje : VARCHAR
+  estado_mensaje : VARCHAR
+  id_emisor : INT <<FK>>
+  id_receptor : INT <<FK>>
+}
+
+entity "justificacion" as justificacion {
+  * id_justificacion : INT <<PK>>
+  --
+  fecha_falta : DATE
+  fecha_solicitud : DATE
+  motivo : VARCHAR
+  descripcion : TEXT
+  estado_justificacion : VARCHAR
+  respuesta : TEXT
+  estado : VARCHAR
+  id_estudiante : INT <<FK>>
+  id_solicitante : INT <<FK>>
+  id_revisor : INT <<FK>>
+}
+
+rol ||--o{ usuario : tiene
+estudiante ||--o{ usuario : vincula
+
+estudiante ||--o{ matricula : registra
+aula ||--o{ matricula : contiene
+
+tutor ||--o{ horario : asigna
+docente ||--o{ horario : dicta
+curso ||--o{ horario : programa
+aula ||--o{ horario : usa
+
+estudiante ||--o{ sesion : recibe
+tutor ||--o{ sesion : realiza
+
+estudiante ||--o{ asistencia : registra
+aula ||--o{ asistencia : corresponde
+
+estudiante ||--o{ nota : obtiene
+curso ||--o{ nota : evalua
+docente ||--o{ nota : registra
+
+curso ||--o{ tarea : asigna
+docente ||--o{ tarea : publica
+aula ||--o{ tarea : recibe
+
+usuario ||--o{ mensaje : emisor
+usuario ||--o{ mensaje : receptor
+
+estudiante ||--o{ justificacion : presenta
+usuario ||--o{ justificacion : solicitante
+usuario ||--o{ justificacion : revisor
+
+@enduml

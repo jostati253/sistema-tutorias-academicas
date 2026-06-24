@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso denegado | Sistema de Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+        <nav class="menu">
+            <a th:href="@{/}" th:classappend="${rutaActual == '/' ? 'activo' : ''}">📊 Dashboard</a>
+            <a th:href="@{/aulas}" th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">🏫 Aulas</a>
+            <a th:href="@{/matriculas}" th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">📋 Matrículas</a>
+            <a th:href="@{/estudiantes}" th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">🎓 Estudiantes</a>
+            <a th:href="@{/tutores}" th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">👨‍🏫 Tutores</a>
+            <a th:href="@{/cursos}" th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">📘 Cursos</a>
+            <a th:href="@{/docentes}" th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">📚 Docentes</a>
+            <a th:href="@{/horarios}" th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">🕒 Horarios</a>
+            <a th:href="@{/sesiones}" th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">📝 Sesiones</a>
+            <a th:href="@{/notas}" th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">📄 Notas</a>
+            <a th:href="@{/asistencias}" th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">⏱️ Asistencias</a>
+            <a th:href="@{/tareas}" th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">📚 Tareas</a>
+            <a th:href="@{/mensajes}" th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">📩 Mensajes</a>
+            <a th:href="@{/justificaciones}" th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">📌 Justificaciones</a>
+            <a th:href="@{/reportes}" th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">📄 Reportes</a>
+            <a th:href="@{/usuarios}" th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">⚙️ Usuarios</a>
+
+            <hr>
+
+            <a th:href="@{/logout}">🚪 Cerrar Sesión</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Acceso denegado</h1>
+                <p>No tienes autorización para ingresar a este módulo.</p>
+            </div>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario != null ? session.rolUsuario : 'Usuario'}">Usuario</span>
+                <small th:text="${session.nombreUsuario != null ? session.nombreUsuario : 'Sistema Tutorías'}">Sistema Tutorías</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+            <div class="card acceso-card">
+                <div class="acceso-icon">⛔</div>
+                <h2>No tienes permiso para ingresar a esta sección</h2>
+                <p>Tu rol actual no cuenta con autorización para acceder a este módulo del sistema.</p>
+
+                <div class="form-actions">
+                    <a th:href="@{/}" class="btn btn-primary">Volver al Dashboard</a>
+                    <a th:href="@{/logout}" class="btn btn-secondary">Cerrar Sesión</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

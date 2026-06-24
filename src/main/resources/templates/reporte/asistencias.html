@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Asistencias | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Reporte de Asistencias</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="reporte-header">
+                    <h2>Reporte General de Asistencias</h2>
+                    <p><strong>Sistema:</strong> Sistema Web de Gestión de Tutorías Académicas</p>
+                    <p><strong>Descripción:</strong> Control de asistencias, tardanzas, faltas y justificaciones.</p>
+                    <p><strong>Usuario:</strong> <span th:text="${session.nombreUsuario}">Usuario</span></p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="window.print()" class="btn btn-primary">
+                        Imprimir Reporte
+                    </button>
+
+                    <a th:href="@{/reportes}" class="btn btn-secondary">
+                        Volver
+                    </a>
+                </div>
+
+                <br>
+
+                <div class="table-responsive">
+                    <table class="tabla">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Estudiante</th>
+                            <th>Aula</th>
+                            <th>Fecha</th>
+                            <th>Asistencia</th>
+                            <th>Observación</th>
+                            <th>Estado</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:if="${listaAsistencias == null or #lists.isEmpty(listaAsistencias)}">
+                            <td colspan="7" style="text-align: center; padding: 25px;">
+                                No hay asistencias registradas para mostrar en el reporte.
+                            </td>
+                        </tr>
+
+                        <tr th:each="asistencia : ${listaAsistencias}">
+                            <td th:text="${asistencia.id_asistencia}">1</td>
+
+                            <td>
+                                <span th:if="${asistencia.estudiante != null}"
+                                      th:text="${asistencia.estudiante.nombres + ' ' + asistencia.estudiante.apellidos}">
+                                    Estudiante
+                                </span>
+
+                                <span th:if="${asistencia.estudiante == null}">
+                                    Sin estudiante
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${asistencia.aula != null}"
+                                      th:text="${asistencia.aula.nivel + ' - ' + asistencia.aula.grado + ' ' + asistencia.aula.seccion}">
+                                    Aula
+                                </span>
+
+                                <span th:if="${asistencia.aula == null}">
+                                    Sin aula
+                                </span>
+                            </td>
+
+                            <td th:text="${asistencia.fecha != null ? asistencia.fecha : 'Sin fecha'}">
+                                Fecha
+                            </td>
+
+                            <td>
+                                <span th:if="${asistencia.estado_asistencia == 'Presente'}"
+                                      class="badge badge-activo"
+                                      th:text="${asistencia.estado_asistencia}">
+                                    Presente
+                                </span>
+
+                                <span th:if="${asistencia.estado_asistencia != 'Presente'}"
+                                      class="badge badge-inactivo"
+                                      th:text="${asistencia.estado_asistencia != null ? asistencia.estado_asistencia : 'Sin estado'}">
+                                    Estado
+                                </span>
+                            </td>
+
+                            <td th:text="${asistencia.observacion != null and asistencia.observacion != '' ? asistencia.observacion : 'Sin observación'}">
+                                Observación
+                            </td>
+
+                            <td th:text="${asistencia.estado != null ? asistencia.estado : 'Sin estado'}">
+                                Estado
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="reporte-footer">
+                    Reporte generado desde el Sistema Web de Gestión de Tutorías Académicas.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

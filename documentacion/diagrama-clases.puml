@@ -1,0 +1,176 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F9FAFB
+  BorderColor #111827
+  ArrowColor #111827
+}
+
+title Diagrama de Clases - Sistema Web de Gestión de Tutorías Académicas
+
+class Rol {
+  - Integer id_rol
+  - String nombre_rol
+  - String descripcion
+  - String estado
+}
+
+class Usuario {
+  - Integer id_usuario
+  - String nombreUsuario
+  - String clave
+  - String estado
+}
+
+class Estudiante {
+  - Integer id_estudiante
+  - String codigo
+  - String nombres
+  - String apellidos
+  - String grado
+  - String seccion
+  - String correo
+  - String estado
+}
+
+class Tutor {
+  - Integer id_tutor
+  - String nombres
+  - String apellidos
+  - String correo
+  - String especialidad
+  - String nivel
+  - String grado_asignado
+  - String seccion_asignada
+  - String estado
+}
+
+class Docente {
+  - Integer id_docente
+  - String nombres
+  - String apellidos
+  - String correo
+  - String especialidad
+  - String nivel
+  - String estado
+}
+
+class Aula {
+  - Integer id_aula
+  - String nivel
+  - String grado
+  - String seccion
+  - String turno
+  - String estado
+}
+
+class Curso {
+  - Integer id_curso
+  - String nombre
+  - String nivel
+  - String grado
+  - String estado
+}
+
+class Matricula {
+  - Integer id_matricula
+  - String anio_academico
+  - String estado
+}
+
+class Horario {
+  - Integer id_horario
+  - String dia
+  - LocalTime hora_inicio
+  - LocalTime hora_fin
+  - String estado
+}
+
+class SesionTutoria {
+  - Integer id_sesion
+  - LocalDate fecha
+  - LocalTime hora
+  - String asistencia
+  - String observaciones
+  - String estado
+}
+
+class Asistencia {
+  - Integer id_asistencia
+  - LocalDate fecha
+  - String estado_asistencia
+  - String observacion
+  - String estado
+}
+
+class Nota {
+  - Integer id_nota
+  - String bimestre
+  - Double nota
+  - LocalDate fecha_registro
+  - String estado
+}
+
+class Tarea {
+  - Integer id_tarea
+  - String titulo
+  - String descripcion
+  - LocalDate fecha_entrega
+  - String estado_tarea
+  - String estado
+}
+
+class Mensaje {
+  - Integer id_mensaje
+  - String asunto
+  - String contenido
+  - LocalDateTime fecha_envio
+  - String tipo_mensaje
+  - String estado_mensaje
+}
+
+class Justificacion {
+  - Integer id_justificacion
+  - LocalDate fecha_falta
+  - LocalDate fecha_solicitud
+  - String motivo
+  - String descripcion
+  - String estado_justificacion
+  - String respuesta
+  - String estado
+}
+
+Usuario "muchos" --> "1" Rol : tiene
+Usuario "muchos" --> "0..1" Estudiante : vinculado
+
+Matricula "muchos" --> "1" Estudiante : pertenece
+Matricula "muchos" --> "1" Aula : asigna
+
+Horario "muchos" --> "1" Tutor : tutor
+Horario "muchos" --> "1" Docente : docente
+Horario "muchos" --> "1" Curso : curso
+Horario "muchos" --> "1" Aula : aula
+
+SesionTutoria "muchos" --> "1" Estudiante : estudiante
+SesionTutoria "muchos" --> "1" Tutor : tutor
+
+Asistencia "muchos" --> "1" Estudiante : estudiante
+Asistencia "muchos" --> "1" Aula : aula
+
+Nota "muchos" --> "1" Estudiante : estudiante
+Nota "muchos" --> "1" Curso : curso
+Nota "muchos" --> "1" Docente : docente
+
+Tarea "muchos" --> "1" Curso : curso
+Tarea "muchos" --> "1" Docente : docente
+Tarea "muchos" --> "1" Aula : aula
+
+Mensaje "muchos" --> "1" Usuario : emisor
+Mensaje "muchos" --> "1" Usuario : receptor
+
+Justificacion "muchos" --> "1" Estudiante : estudiante
+Justificacion "muchos" --> "1" Usuario : solicitante
+Justificacion "muchos" --> "0..1" Usuario : revisor
+
+@enduml

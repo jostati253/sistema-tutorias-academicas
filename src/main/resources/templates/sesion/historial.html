@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Tutorías</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #111827;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .subtitulo {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .acciones a {
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .acciones a:hover {
+            background: #1d4ed8;
+        }
+
+        .acciones a.secundario {
+            background: #0f172a;
+        }
+
+        .filtros {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 14px;
+        }
+
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 23px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .vacio {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        @media (max-width: 850px) {
+            .contenedor {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .filtros {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1 th:text="${tituloReporte}">Historial de Tutorías</h1>
+    <p class="subtitulo">
+        Consulta de sesiones de tutoría registradas en el sistema académico.
+    </p>
+
+    <div class="acciones">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/sesiones}" class="secundario">Sesiones</a>
+        <a th:href="@{/sesiones/historial}">Historial General</a>
+    </div>
+
+    <div class="filtros">
+
+        <form th:action="@{/sesiones/historial/estudiante}" method="get">
+            <div class="form-group">
+                <label>Filtrar por estudiante</label>
+                <select name="idEstudiante" required>
+                    <option value="">Seleccione estudiante</option>
+                    <option th:each="estudiante : ${listaEstudiantes}"
+                            th:value="${estudiante.id_estudiante}"
+                            th:selected="${idEstudianteSeleccionado != null and idEstudianteSeleccionado == estudiante.id_estudiante}"
+                            th:text="${estudiante.codigo + ' - ' + estudiante.nombres + ' ' + estudiante.apellidos}">
+                        Estudiante
+                    </option>
+                </select>
+            </div>
+            <button type="submit">Buscar</button>
+        </form>
+
+        <form th:action="@{/sesiones/historial/tutor}" method="get">
+            <div class="form-group">
+                <label>Filtrar por tutor</label>
+                <select name="idTutor" required>
+                    <option value="">Seleccione tutor</option>
+                    <option th:each="tutor : ${listaTutores}"
+                            th:value="${tutor.id_tutor}"
+                            th:selected="${idTutorSeleccionado != null and idTutorSeleccionado == tutor.id_tutor}"
+                            th:text="${'Tutor ID ' + tutor.id_tutor}">
+                        Tutor
+                    </option>
+                </select>
+            </div>
+            <button type="submit">Buscar</button>
+        </form>
+
+        <form th:action="@{/sesiones/historial/asistencia}" method="get">
+            <div class="form-group">
+                <label>Filtrar por asistencia</label>
+                <select name="asistencia" required>
+                    <option value="">Seleccione estado</option>
+                    <option value="Presente" th:selected="${asistenciaSeleccionada == 'Presente'}">Presente</option>
+                    <option value="Ausente" th:selected="${asistenciaSeleccionada == 'Ausente'}">Ausente</option>
+                    <option value="Tarde" th:selected="${asistenciaSeleccionada == 'Tarde'}">Tarde</option>
+                    <option value="Justificado" th:selected="${asistenciaSeleccionada == 'Justificado'}">Justificado</option>
+                </select>
+            </div>
+            <button type="submit">Buscar</button>
+        </form>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(listaSesiones)}" class="vacio">
+        No se encontraron sesiones de tutoría con el filtro seleccionado.
+    </div>
+
+    <table th:if="${!#lists.isEmpty(listaSesiones)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Tutor</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Asistencia</th>
+            <th>Observaciones</th>
+            <th>Estado</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="sesion : ${listaSesiones}">
+            <td th:text="${sesion.id_sesion}">1</td>
+
+            <td th:text="${sesion.estudiante != null ? sesion.estudiante.nombres + ' ' + sesion.estudiante.apellidos : 'Sin estudiante'}">
+                Estudiante
+            </td>
+
+            <td th:text="${sesion.tutor != null ? 'Tutor ID ' + sesion.tutor.id_tutor : 'Sin tutor'}">
+                Tutor
+            </td>
+
+            <td th:text="${sesion.fecha}">2026-06-24</td>
+            <td th:text="${sesion.hora}">08:00</td>
+
+            <td>
+                <span class="badge" th:text="${sesion.asistencia}">Presente</span>
+            </td>
+
+            <td th:text="${sesion.observaciones}">Observaciones</td>
+            <td th:text="${sesion.estado}">Activo</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

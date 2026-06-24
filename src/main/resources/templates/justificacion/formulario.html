@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Justificación | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Gestión de Justificaciones</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2 th:text="${justificacion.id_justificacion == null ? 'Nueva Justificación' : 'Editar Justificación'}">
+                            Formulario de Justificación
+                        </h2>
+                        <p>Registre una solicitud de justificación de falta o tardanza.</p>
+                    </div>
+
+                    <a th:href="@{/justificaciones}" class="btn btn-secondary">
+                        Volver
+                    </a>
+                </div>
+
+                <form th:action="@{/justificaciones/guardar}" th:object="${justificacion}" method="post">
+
+                    <input type="hidden" th:field="*{id_justificacion}">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="estudiante">Estudiante</label>
+                            <select id="estudiante" th:field="*{estudiante.id_estudiante}" required>
+                                <option value="">Seleccione estudiante</option>
+                                <option th:each="estudiante : ${listaEstudiantes}"
+                                        th:value="${estudiante.id_estudiante}"
+                                        th:text="${estudiante.nombres + ' ' + estudiante.apellidos + ' - ' + estudiante.codigo}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="solicitante">Solicitante</label>
+                            <select id="solicitante" th:field="*{solicitante.id_usuario}" required>
+                                <option value="">Seleccione solicitante</option>
+                                <option th:each="usuario : ${listaUsuarios}"
+                                        th:value="${usuario.id_usuario}"
+                                        th:text="${usuario.nombreUsuario + ' - ' + (usuario.rol != null ? usuario.rol.nombre_rol : 'Sin rol')}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="revisor">Revisor</label>
+                            <select id="revisor" th:field="*{revisor.id_usuario}">
+                                <option value="">Seleccione revisor</option>
+                                <option th:each="usuario : ${listaUsuarios}"
+                                        th:value="${usuario.id_usuario}"
+                                        th:text="${usuario.nombreUsuario + ' - ' + (usuario.rol != null ? usuario.rol.nombre_rol : 'Sin rol')}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fechaFalta">Fecha de falta</label>
+                            <input id="fechaFalta" type="date" th:field="*{fecha_falta}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fechaSolicitud">Fecha de solicitud</label>
+                            <input id="fechaSolicitud" type="date" th:field="*{fecha_solicitud}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivo">Motivo</label>
+                            <select id="motivo" th:field="*{motivo}" required>
+                                <option value="">Seleccione motivo</option>
+                                <option value="Cita médica">Cita médica</option>
+                                <option value="Motivo familiar">Motivo familiar</option>
+                                <option value="Salud">Salud</option>
+                                <option value="Emergencia">Emergencia</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estadoJustificacion">Estado de justificación</label>
+                            <select id="estadoJustificacion" th:field="*{estado_justificacion}" required>
+                                <option value="">Seleccione estado</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Aprobado">Aprobado</option>
+                                <option value="Rechazado">Rechazado</option>
+                                <option value="Observado">Observado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estado">Estado del registro</label>
+                            <select id="estado" th:field="*{estado}" required>
+                                <option value="">Seleccione estado</option>
+                                <option value="Activo">Activo</option>
+                                <option value="Archivado">Archivado</option>
+                                <option value="Anulado">Anulado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="descripcion">Descripción de la justificación</label>
+                            <textarea id="descripcion"
+                                      th:field="*{descripcion}"
+                                      rows="5"
+                                      placeholder="Explique el motivo de la falta o tardanza..."></textarea>
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="respuesta">Respuesta del revisor</label>
+                            <textarea id="respuesta"
+                                      th:field="*{respuesta}"
+                                      rows="5"
+                                      placeholder="Respuesta del tutor, coordinador o responsable..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Guardar Justificación
+                        </button>
+
+                        <a th:href="@{/justificaciones}" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

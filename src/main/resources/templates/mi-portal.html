@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Portal Académico</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #111827;
+        }
+
+        .contenedor {
+            max-width: 1150px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+
+        h3 {
+            color: #0f172a;
+            margin-top: 0;
+        }
+
+        .usuario-info {
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .acciones {
+            margin: 25px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .acciones a {
+            text-decoration: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .acciones a:hover {
+            background: #1d4ed8;
+        }
+
+        .acciones a.activo {
+            background: #0f172a;
+        }
+
+        .acciones a.salir {
+            background: #dc2626;
+        }
+
+        .acciones a.salir:hover {
+            background: #b91c1c;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .campo {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .campo strong {
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .seccion {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .seccion p {
+            color: #64748b;
+        }
+
+        .alerta-ok {
+            margin-top: 18px;
+            background: #dcfce7;
+            color: #166534;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alerta-error {
+            margin-top: 18px;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #fecaca;
+        }
+
+        .vacio {
+            margin-top: 18px;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            background: white;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+            text-align: left;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .formulario {
+            margin-top: 20px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .form-control {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+        }
+
+        textarea.form-control {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .btn {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 768px) {
+            .contenedor {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .datos,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Mi Portal Académico</h1>
+
+    <div class="usuario-info">
+        <div>
+            Usuario:
+            <strong th:text="${session.nombreUsuario}">usuario</strong>
+        </div>
+
+        <div>
+            Rol:
+            <strong th:text="${session.rolUsuario}">rol</strong>
+        </div>
+    </div>
+
+    <div class="acciones">
+        <a th:href="@{/mi-portal/actualizar}">Actualizar</a>
+
+        <a th:href="@{/mi-portal}"
+           th:classappend="${seccionActiva == 'inicio'} ? 'activo' : ''">Datos</a>
+
+        <a th:href="@{/mi-portal/cursos}"
+           th:classappend="${seccionActiva == 'cursos'} ? 'activo' : ''">Cursos</a>
+
+        <a th:href="@{/mi-portal/notas}"
+           th:classappend="${seccionActiva == 'notas'} ? 'activo' : ''">Notas</a>
+
+        <a th:href="@{/mi-portal/asistencias}"
+           th:classappend="${seccionActiva == 'asistencias'} ? 'activo' : ''">Asistencias</a>
+
+        <a th:href="@{/mi-portal/mensajes}"
+           th:classappend="${seccionActiva == 'mensajes'} ? 'activo' : ''">Mensajes</a>
+
+        <a th:href="@{/mi-portal/justificaciones}"
+           th:classappend="${seccionActiva == 'justificaciones'} ? 'activo' : ''">Justificaciones</a>
+
+        <a th:href="@{/logout}" class="salir">Cerrar sesión</a>
+    </div>
+
+    <div class="seccion">
+        <h2 th:text="${tituloSeccion}">Datos del Estudiante</h2>
+        <p th:text="${mensajeSeccion}">Información del portal.</p>
+    </div>
+
+    <div th:if="${param.enviado != null}" class="alerta-ok">
+        Mensaje enviado correctamente.
+    </div>
+
+    <div th:if="${param.registrado != null}" class="alerta-ok">
+        Justificación registrada correctamente.
+    </div>
+
+    <div th:if="${param.error != null}" class="alerta-error">
+        No se pudo completar la operación. Verifica los datos.
+    </div>
+
+    <!-- DATOS -->
+    <div th:if="${seccionActiva == 'inicio'}" class="datos">
+        <div class="campo">
+            <label>ID Estudiante</label>
+            <strong th:text="${estudiante.id_estudiante}">1</strong>
+        </div>
+
+        <div class="campo">
+            <label>Código</label>
+            <strong th:text="${estudiante.codigo}">EST001</strong>
+        </div>
+
+        <div class="campo">
+            <label>Nombres</label>
+            <strong th:text="${estudiante.nombres}">Carlos</strong>
+        </div>
+
+        <div class="campo">
+            <label>Apellidos</label>
+            <strong th:text="${estudiante.apellidos}">Ramírez</strong>
+        </div>
+
+        <div class="campo">
+            <label>Grado</label>
+            <strong th:text="${estudiante.grado}">4to Secundaria</strong>
+        </div>
+
+        <div class="campo">
+            <label>Sección</label>
+            <strong th:text="${estudiante.seccion}">A</strong>
+        </div>
+
+        <div class="campo">
+            <label>Correo</label>
+            <strong th:text="${estudiante.correo}">correo</strong>
+        </div>
+
+        <div class="campo">
+            <label>Estado</label>
+            <strong th:text="${estudiante.estado}">Activo</strong>
+        </div>
+    </div>
+
+    <!-- CURSOS -->
+    <div th:if="${seccionActiva == 'cursos'}" class="seccion">
+        <div th:if="${#lists.isEmpty(cursos)}" class="vacio">
+            No hay cursos registrados para este estudiante.
+        </div>
+
+        <table th:if="${!#lists.isEmpty(cursos)}">
+            <thead>
+            <tr>
+                <th>Curso</th>
+                <th>Nivel</th>
+                <th>Área</th>
+                <th>Estado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="curso : ${cursos}">
+                <td th:text="${curso.nombre}">Matemática</td>
+                <td th:text="${curso.nivel}">Secundaria</td>
+                <td th:text="${curso.area}">Área</td>
+                <td th:text="${curso.estado}">Activo</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- NOTAS -->
+    <div th:if="${seccionActiva == 'notas'}" class="seccion">
+        <div th:if="${#lists.isEmpty(notas)}" class="vacio">
+            No hay notas registradas para este estudiante.
+        </div>
+
+        <table th:if="${!#lists.isEmpty(notas)}">
+            <thead>
+            <tr>
+                <th>Curso</th>
+                <th>Docente</th>
+                <th>Bimestre</th>
+                <th>Nota</th>
+                <th>Fecha</th>
+                <th>Observación</th>
+                <th>Estado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="nota : ${notas}">
+                <td th:text="${nota.curso != null ? nota.curso.nombre : 'Sin curso'}">Curso</td>
+                <td th:text="${nota.docente != null ? nota.docente.nombres : 'Sin docente'}">Docente</td>
+                <td th:text="${nota.bimestre}">I Bimestre</td>
+                <td th:text="${nota.nota}">18</td>
+                <td th:text="${nota.fecha_registro}">2026-06-24</td>
+                <td th:text="${nota.observacion}">Observación</td>
+                <td th:text="${nota.estado}">Activo</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ASISTENCIAS -->
+    <div th:if="${seccionActiva == 'asistencias'}" class="seccion">
+        <div th:if="${#lists.isEmpty(asistencias)}" class="vacio">
+            No hay asistencias registradas para este estudiante.
+        </div>
+
+        <table th:if="${!#lists.isEmpty(asistencias)}">
+            <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Asistencia</th>
+                <th>Observación</th>
+                <th>Estado</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="asistencia : ${asistencias}">
+                <td th:text="${asistencia.fecha}">2026-06-24</td>
+                <td th:text="${asistencia.estado_asistencia}">Presente</td>
+                <td th:text="${asistencia.observacion}">Sin observación</td>
+                <td th:text="${asistencia.estado}">Activo</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- MENSAJES -->
+    <div th:if="${seccionActiva == 'mensajes'}" class="seccion">
+
+        <div class="formulario">
+            <h3>Enviar mensaje</h3>
+
+            <form th:action="@{/mi-portal/mensajes/enviar}" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Enviar a</label>
+                        <select name="idReceptor" class="form-control" required>
+                            <option value="">Seleccione receptor</option>
+                            <option th:each="usuario : ${receptoresMensaje}"
+                                    th:value="${usuario.id_usuario}"
+                                    th:text="${usuario.nombreUsuario + ' - ' + usuario.rol.nombre_rol}">
+                                receptor
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Asunto</label>
+                        <input type="text" name="asunto" class="form-control" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Contenido</label>
+                        <textarea name="contenido" class="form-control" required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Enviar mensaje</button>
+            </form>
+        </div>
+
+        <div th:if="${#lists.isEmpty(mensajes)}" class="vacio">
+            No hay mensajes registrados para esta cuenta.
+        </div>
+
+        <table th:if="${!#lists.isEmpty(mensajes)}">
+            <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Emisor</th>
+                <th>Receptor</th>
+                <th>Asunto</th>
+                <th>Tipo</th>
+                <th>Estado</th>
+                <th>Contenido</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="mensaje : ${mensajes}">
+                <td th:text="${mensaje.fecha_envio}">2026-06-24</td>
+                <td th:text="${mensaje.emisor != null ? mensaje.emisor.nombreUsuario : 'Sin emisor'}">Emisor</td>
+                <td th:text="${mensaje.receptor != null ? mensaje.receptor.nombreUsuario : 'Sin receptor'}">Receptor</td>
+                <td th:text="${mensaje.asunto}">Asunto</td>
+                <td th:text="${mensaje.tipo_mensaje}">Académico</td>
+                <td th:text="${mensaje.estado_mensaje}">Enviado</td>
+                <td th:text="${mensaje.contenido}">Contenido</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- JUSTIFICACIONES -->
+    <div th:if="${seccionActiva == 'justificaciones'}" class="seccion">
+
+        <div class="formulario">
+            <h3>Registrar justificación</h3>
+
+            <form th:action="@{/mi-portal/justificaciones/registrar}" method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Fecha de falta</label>
+                        <input type="date" name="fecha_falta" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Motivo</label>
+                        <input type="text" name="motivo" class="form-control" placeholder="Ejemplo: Salud, cita médica, familiar" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Descripción</label>
+                        <textarea name="descripcion" class="form-control" required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Registrar justificación</button>
+            </form>
+        </div>
+
+        <div th:if="${#lists.isEmpty(justificaciones)}" class="vacio">
+            No hay justificaciones registradas para este estudiante.
+        </div>
+
+        <table th:if="${!#lists.isEmpty(justificaciones)}">
+            <thead>
+            <tr>
+                <th>Fecha Falta</th>
+                <th>Fecha Solicitud</th>
+                <th>Motivo</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Respuesta</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="justificacion : ${justificaciones}">
+                <td th:text="${justificacion.fecha_falta}">2026-06-24</td>
+                <td th:text="${justificacion.fecha_solicitud}">2026-06-24</td>
+                <td th:text="${justificacion.motivo}">Salud</td>
+                <td th:text="${justificacion.descripcion}">Descripción</td>
+                <td th:text="${justificacion.estado_justificacion}">Pendiente</td>
+                <td th:text="${justificacion.respuesta}">Sin respuesta</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

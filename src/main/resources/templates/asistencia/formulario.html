@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Asistencia | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Gestión de Asistencias</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2 th:text="${asistencia.id_asistencia == null ? 'Nueva Asistencia' : 'Editar Asistencia'}">
+                            Formulario de Asistencia
+                        </h2>
+                        <p>Complete los datos para registrar la asistencia del estudiante.</p>
+                    </div>
+
+                    <a th:href="@{/asistencias}" class="btn btn-secondary">
+                        Volver
+                    </a>
+                </div>
+
+                <form th:action="@{/asistencias/guardar}" th:object="${asistencia}" method="post">
+
+                    <input type="hidden" th:field="*{id_asistencia}">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="estudiante">Estudiante</label>
+                            <select id="estudiante" th:field="*{estudiante.id_estudiante}" required>
+                                <option value="">Seleccione estudiante</option>
+                                <option th:each="estudiante : ${listaEstudiantes}"
+                                        th:value="${estudiante.id_estudiante}"
+                                        th:text="${estudiante.nombres + ' ' + estudiante.apellidos + ' - ' + estudiante.codigo}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aula">Aula</label>
+                            <select id="aula" th:field="*{aula.id_aula}" required>
+                                <option value="">Seleccione aula</option>
+                                <option th:each="aula : ${listaAulas}"
+                                        th:value="${aula.id_aula}"
+                                        th:text="${aula.nivel + ' - ' + aula.grado + ' ' + aula.seccion}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fecha">Fecha</label>
+                            <input id="fecha" type="date" th:field="*{fecha}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estadoAsistencia">Estado de asistencia</label>
+                            <select id="estadoAsistencia" th:field="*{estado_asistencia}" required>
+                                <option value="">Seleccione estado</option>
+                                <option value="Presente">Presente</option>
+                                <option value="Tardanza">Tardanza</option>
+                                <option value="Falta">Falta</option>
+                                <option value="Falta Justificada">Falta Justificada</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estado">Estado del registro</label>
+                            <select id="estado" th:field="*{estado}" required>
+                                <option value="">Seleccione estado</option>
+                                <option value="Registrado">Registrado</option>
+                                <option value="Observado">Observado</option>
+                                <option value="Anulado">Anulado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="observacion">Observación</label>
+                            <textarea id="observacion"
+                                      th:field="*{observacion}"
+                                      rows="5"
+                                      placeholder="Ingrese una observación sobre la asistencia..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Guardar Asistencia
+                        </button>
+
+                        <a th:href="@{/asistencias}" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

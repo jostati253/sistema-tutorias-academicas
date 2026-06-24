@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Sesión | Sistema Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo">ST</div>
+            <h2>Sistema Tutorías</h2>
+            <p>Gestión Académica</p>
+        </div>
+
+		<nav class="menu">
+		    <a th:href="@{/}"
+		       th:classappend="${rutaActual == '/' ? 'activo' : ''}">
+		        📊 Dashboard
+		    </a>
+
+		    <a th:href="@{/aulas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/aulas') ? 'activo' : ''}">
+		        🏫 Aulas
+		    </a>
+
+		    <a th:href="@{/matriculas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/matriculas') ? 'activo' : ''}">
+		        📋 Matrículas
+		    </a>
+
+		    <a th:href="@{/estudiantes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/estudiantes') ? 'activo' : ''}">
+		        🎓 Estudiantes
+		    </a>
+
+		    <a th:href="@{/tutores}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tutores') ? 'activo' : ''}">
+		        👨‍🏫 Tutores
+		    </a>
+
+		    <a th:href="@{/cursos}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/cursos') ? 'activo' : ''}">
+		        📘 Cursos
+		    </a>
+
+		    <a th:href="@{/docentes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/docentes') ? 'activo' : ''}">
+		        📚 Docentes
+		    </a>
+
+		    <a th:href="@{/horarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/horarios') ? 'activo' : ''}">
+		        🕒 Horarios
+		    </a>
+
+		    <a th:href="@{/sesiones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/sesiones') ? 'activo' : ''}">
+		        📝 Sesiones
+		    </a>
+
+		    <a th:href="@{/notas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/notas') ? 'activo' : ''}">
+		        📄 Notas
+		    </a>
+
+		    <a th:href="@{/asistencias}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/asistencias') ? 'activo' : ''}">
+		        ⏱️ Asistencias
+		    </a>
+
+		    <a th:href="@{/tareas}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/tareas') ? 'activo' : ''}">
+		        📚 Tareas
+		    </a>
+
+		    <a th:href="@{/mensajes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/mensajes') ? 'activo' : ''}">
+		        📩 Mensajes
+		    </a>
+
+		    <a th:href="@{/justificaciones}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/justificaciones') ? 'activo' : ''}">
+		        📌 Justificaciones
+		    </a>
+
+		    <a th:href="@{/reportes}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/reportes') ? 'activo' : ''}">
+		        📄 Reportes
+		    </a>
+
+		    <a th:href="@{/usuarios}"
+		       th:classappend="${#strings.startsWith(rutaActual, '/usuarios') ? 'activo' : ''}">
+		        ⚙️ Usuarios
+		    </a>
+
+		    <hr style="margin:15px 0;">
+
+		    <a th:href="@{/logout}">
+		        🚪 Cerrar Sesión
+		    </a>
+		</nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h1>Detalle de Sesión de Tutoría</h1>
+
+            <div class="usuario-box">
+                <span th:text="${session.rolUsuario}">Rol</span>
+                <small th:text="${session.nombreUsuario}">Usuario</small>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Información de la Sesión</h2>
+                        <p>Detalle completo del acompañamiento realizado al estudiante.</p>
+                    </div>
+
+                    <a th:href="@{/sesiones}" class="btn btn-secondary">
+                        Volver
+                    </a>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Código de sesión</label>
+                        <input type="text" th:value="${sesion.id_sesion}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="text" th:value="${sesion.fecha}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <input type="text" th:value="${sesion.hora}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Asistencia</label>
+                        <input type="text" th:value="${sesion.asistencia}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <input type="text" th:value="${sesion.estado}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estudiante</label>
+                        <input type="text"
+                               th:value="${sesion.estudiante != null 
+                                    ? sesion.estudiante.nombres + ' ' + sesion.estudiante.apellidos 
+                                    : 'Sin estudiante asignado'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Grado y sección del estudiante</label>
+                        <input type="text"
+                               th:value="${sesion.estudiante != null 
+                                    ? sesion.estudiante.grado + ' ' + sesion.estudiante.seccion 
+                                    : '-'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tutor responsable</label>
+                        <input type="text"
+                               th:value="${sesion.tutor != null 
+                                    ? sesion.tutor.nombres + ' ' + sesion.tutor.apellidos 
+                                    : 'Sin tutor asignado'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aula asignada al tutor</label>
+                        <input type="text"
+                               th:value="${sesion.tutor != null 
+                                    ? sesion.tutor.grado_asignado + ' ' + sesion.tutor.seccion_asignada 
+                                    : '-'}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>Observaciones de la sesión</label>
+                        <textarea rows="7" readonly th:text="${sesion.observaciones}"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="@{/sesiones/editar/{id}(id=${sesion.id_sesion})}"
+                       class="btn btn-warning">
+                        Editar Sesión
+                    </a>
+
+                    <a th:href="@{/sesiones}" class="btn btn-secondary">
+                        Regresar al Listado
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
